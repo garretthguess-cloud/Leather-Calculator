@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leather Goods Pricing Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Leather Goods Pricing Calculator</h1>
+
+<div class="calculator">
+  <label for="product">Select Product:</label>
+  <select id="product">
+    <option value="beltNonTooled">Belt (Non-Tooled)</option>
+    <option value="beltTooled">Belt (Tooled)</option>
+    <option value="walletNonTooled">Wallet (Non-Tooled)</option>
+    <option value="walletTooled">Wallet (Tooled)</option>
+    <option value="keychain">Keychain</option>
+    <option value="journal">Journal Cover</option>
+  </select>
+
+  <label for="leather">Leather Cost ($):</label>
+  <input type="number" id="leather" step="0.01" value="0">
+
+  <label for="hardware">Hardware Cost ($):</label>
+  <input type="number" id="hardware" step="0.01" value="0">
+
+  <label for="misc">Miscellaneous Costs ($):</label>
+  <input type="number" id="misc" step="0.01" value="0">
+
+  <label for="hours">Labor Time (hours):</label>
+  <input type="number" id="hours" step="0.1" value="0">
+
+  <label for="markup">Markup (×): <span id="markupValue">2.0</span></label>
+  <input type="range" id="markup" min="1.5" max="3.0" step="0.25" value="2.0">
+
+  <button onclick="calculatePrice()">Calculate Price</button>
+</div>
+
+<div class="output" id="output"></div>
+
+<h2>Inventory (Optional)</h2>
+<div class="inventory">
+  <table id="inventoryTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Leather $</th>
+        <th>Hardware $</th>
+        <th>Misc $</th>
+        <th>Hours</th>
+        <th>Rate $/hr</th>
+        <th>Total Cost</th>
+        <th>Retail</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
